@@ -11,7 +11,8 @@ import { typography } from '../../constants/typography';
 import { radius, shadow, spacing } from '../../constants/spacing';
 
 export default function Statistik() {
-  const reminders = useReminderStore((s) => s.reminders.filter((r) => r.aktiv));
+  const allReminders = useReminderStore((s) => s.reminders);
+  const reminders = allReminders.filter((r) => r.aktiv);
   const completions = useCompletionStore((s) => s.completions);
 
   const streak = berechneStreak(completions);

@@ -17,7 +17,8 @@ import { Button } from '../../components/Button';
 const PROFIL_KEY = 'remindly-profil';
 
 export default function Profil() {
-  const reminders = useReminderStore((s) => s.reminders.filter((r) => r.aktiv));
+  const allReminders = useReminderStore((s) => s.reminders);
+  const reminders = allReminders.filter((r) => r.aktiv);
   const completions = useCompletionStore((s) => s.completions);
 
   const [name, setName] = useState('');
