@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
-import Colors from '@/constants/colors';
+import { colors as Colors } from '@/constants/colors';
 
 export default function ModalScreen() {
   return (
