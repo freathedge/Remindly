@@ -29,7 +29,7 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
     const [kategorie, setKategorie] = useState<Kategorie>('medizin');
     const [haeufigkeit, setHaeufigkeit] = useState<Haeufigkeit>('taeglich');
     const [zeit, setZeit] = useState(new Date());
-    const [wochentage, setWochentage] = useState<number[]>([1, 2, 3, 4, 5]);
+    const [wochentage, setWochentage] = useState<number[]>([0, 1, 2, 3, 4]);
     const [intervall, setIntervall] = useState('2');
     const [loading, setLoading] = useState(false);
 
@@ -44,7 +44,7 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
     const reset = () => {
       setName(''); setNameError(''); setKategorie('medizin');
       setHaeufigkeit('taeglich'); setZeit(new Date());
-      setWochentage([1, 2, 3, 4, 5]); setIntervall('2');
+      setWochentage([0, 1, 2, 3, 4]); setIntervall('2');
     };
 
     const handleSpeichern = async () => {
