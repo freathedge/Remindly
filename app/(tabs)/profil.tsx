@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Bell, Palette, Shield, ChevronRight } from 'lucide-react-native';
 import { useReminderStore } from '../../store/useReminderStore';
+import { cancelReminder, scheduleReminder } from '../../lib/notifications';
 import { useCompletionStore } from '../../store/useCompletionStore';
 import { berechneStreak } from '../../lib/streak';
 import { colors } from '../../constants/colors';
@@ -121,7 +122,19 @@ export default function Profil() {
             </View>
             <Switch
               value={benachrichtigungen}
-              onValueChange={(v) => { setBenachrichtigungen(v); saveProfil(name, v); }}
+              onValueChange={async (v) => {
+                setBenachrichtigungen(v);
+                saveProfil(name, v);
+                // Enable or disable all notifications
+                const allReminders = useReminderStore.getState().reminders;
+                for (const r of allReminders) {
+                  if (v) {
+                    await scheduleReminder(r);
+                  } else {
+                    await cancelReminder(r.id);
+                  }
+                }
+              }}
               trackColor={{ false: colors.neutral300, true: colors.accent }}
               thumbColor="#FFFFFF"
             />

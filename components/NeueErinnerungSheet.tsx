@@ -1,7 +1,7 @@
 // components/NeueErinnerungSheet.tsx
 import { forwardRef, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import BottomSheet, { BottomSheetView, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Input } from './Input';
 import { Button } from './Button';
@@ -49,6 +49,9 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
 
     const handleSpeichern = async () => {
       if (!name.trim()) { setNameError('Bitte einen Namen eingeben.'); return; }
+      if (haeufigkeit === 'woechentlich' && wochentage.length === 0) {
+        return; // silently ignore — user must select at least one day
+      }
       setLoading(true);
       await addReminder({
         name: name.trim(),
@@ -79,7 +82,7 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
             Neue Erinnerung
           </Text>
 
-          <ScrollView showsVerticalScrollIndicator={false}>
+          <BottomSheetScrollView showsVerticalScrollIndicator={false}>
             {/* Name */}
             <Input
               label="Name"
@@ -138,7 +141,7 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
                   value={zeit}
                   mode="time"
                   is24Hour
-                  display="spinner"
+                  display="default"
                   onChange={(_, date) => date && setZeit(date)}
                   style={{ alignSelf: 'flex-start' }}
                 />
@@ -194,7 +197,7 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
               loading={loading}
               style={styles.speichernBtn}
             />
-          </ScrollView>
+          </BottomSheetScrollView>
         </BottomSheetView>
       </BottomSheet>
     );

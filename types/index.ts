@@ -9,7 +9,7 @@ export type Reminder = {
   kategorie: Kategorie;
   haeufigkeit: Haeufigkeit;
   zeit?: string;            // "HH:MM" -- fuer taeglich & woechentlich
-  wochentage?: number[];    // 0=So,1=Mo,...,6=Sa -- fuer woechentlich
+  wochentage?: number[];    // 0=Mo,1=Di,...,6=So -- fuer woechentlich
   intervallStunden?: number;// z.B. 2 -- fuer angepasst
   aktiv: boolean;
   erstelltAm: string;       // ISO string

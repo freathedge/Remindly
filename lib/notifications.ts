@@ -1,6 +1,5 @@
 // lib/notifications.ts
 import * as Notifications from 'expo-notifications';
-import { Platform } from 'react-native';
 import { Reminder } from '../types';
 
 Notifications.setNotificationHandler({
@@ -13,9 +12,6 @@ Notifications.setNotificationHandler({
 
 export async function requestNotificationPermission(): Promise<boolean> {
   const { status } = await Notifications.requestPermissionsAsync();
-  if (status !== 'granted' && Platform.OS === 'android') {
-    await Notifications.requestPermissionsAsync();
-  }
   return status === 'granted';
 }
 
@@ -57,7 +53,7 @@ export async function scheduleReminder(reminder: Reminder): Promise<void> {
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
-          weekday: tage[i] + 1, // Expo: 1=So, 2=Mo, ..., 7=Sa
+          weekday: tage[i] === 6 ? 1 : tage[i] + 2, // 0=Mo->2, 1=Di->3, ..., 5=Sa->7, 6=So->1
           hour: stunden,
           minute: minuten,
         },

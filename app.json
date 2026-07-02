@@ -8,7 +8,10 @@
     "scheme": "remindly",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSUserNotificationUsageDescription": "Remindly sendet dir Erinnerungen fuer deine Gewohnheiten."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -36,7 +39,12 @@
       ],
       "expo-font",
       "@react-native-community/datetimepicker",
-      "expo-notifications"
+      [
+        "expo-notifications",
+        {
+          "iosDeploymentTarget": "16.0"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
