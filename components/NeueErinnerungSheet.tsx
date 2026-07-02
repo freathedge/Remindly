@@ -137,14 +137,17 @@ export const NeueErinnerungSheet = forwardRef<BottomSheet, { onClose: () => void
                 <Text style={[typography.label, styles.sectionLabel, { color: colors.neutral700 }]}>
                   Uhrzeit
                 </Text>
-                <DateTimePicker
-                  value={zeit}
-                  mode="time"
-                  is24Hour
-                  display="default"
-                  onChange={(_, date) => date && setZeit(date)}
-                  style={{ alignSelf: 'flex-start' }}
-                />
+                <View style={styles.spinnerWrapper}>
+                  <DateTimePicker
+                    value={zeit}
+                    mode="time"
+                    is24Hour
+                    display="spinner"
+                    onChange={(_, date) => date && setZeit(date)}
+                    style={styles.spinner}
+                    themeVariant="light"
+                  />
+                </View>
               </View>
             )}
 
@@ -237,5 +240,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  spinnerWrapper: {
+    height: 180,
+    overflow: 'hidden',
+    borderRadius: radius.md,
+    backgroundColor: colors.neutral200,
+  },
+  spinner: { width: '100%' },
   speichernBtn: { marginTop: spacing[4], marginBottom: spacing[8] },
 });
